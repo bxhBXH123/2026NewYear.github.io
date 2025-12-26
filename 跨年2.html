@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年跨年倒计时</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c2e 0%, #1a1a4a 50%, #2d0c3e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #d0d0ff;
+            margin-bottom: 10px;
+        }
+        
+        .current-time {
+            font-size: 1.2rem;
+            color: #a0a0ff;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 50px;
+            animation: slideUp 1s ease-out;
+        }
+        
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px 20px;
+            min-width: 160px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .countdown-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .countdown-value {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .countdown-label {
+            font-size: 1.2rem;
+            color: #d0d0ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .progress-container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .progress-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            width: 0%;
+            transition: width 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .message-container {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 2.5s ease-out;
+        }
+        
+        .message-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .new-year-message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #e6e6ff;
+            margin-bottom: 20px;
+        }
+        
+        .celebration {
+            font-size: 2rem;
+            color: #ffdd40;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            background: linear-gradient(to right, #ff7eb3, #ff758c);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 118, 140, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 118, 140, 0.6);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.6);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #a0a0ff;
+            font-size: 1rem;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* 烟花效果 */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* 背景装饰 */
+        .decoration {
+            position: absolute;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes countdownPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-box {
+                min-width: 120px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 3rem;
+            }
+            
+            .countdown-label {
+                font-size: 1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .countdown-box {
+                min-width: 100px;
+            }
+            
+            .countdown-value {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-star"></i> 2026年跨年倒计时 <i class="fas fa-star"></i></h1>
+            <p class="subtitle">迎接全新的2026年！</p>
+            <div class="current-time" id="currentTime">
+                正在加载时间...
+            </div>
+        </div>
+        
+        <div class="countdown-container">
+            <div class="countdown-box">
+                <div class="countdown-value" id="days">00</div>
+                <div class="countdown-label">天</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="hours">00</div>
+                <div class="countdown-label">小时</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="minutes">00</div>
+                <div class="countdown-label">分钟</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="seconds">00</div>
+                <div class="countdown-label">秒</div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-title">2025年进度</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+        </div>
+        
+        <div class="message-container">
+            <div class="message-title" id="messageTitle">跨年寄语</div>
+            <div class="new-year-message" id="newYearMessage">
+                时间如流水般静静流淌，每一刻都是新的开始。让我们珍惜当下，期待美好的2026年！
+            </div>
+            <div class="celebration" id="celebrationMessage">
+                🎉 新年快乐！ 🎊
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" id="shareBtn">
+                <i class="fas fa-share-alt"></i> 分享倒计时
+            </button>
+            <button class="btn btn-secondary" id="fireworksBtn">
+                <i class="fas fa-fire"></i> 烟花效果
+            </button>
+            <button class="btn" id="musicBtn">
+                <i class="fas fa-music"></i> 背景音乐
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>2026年跨年倒计时 © 2025 | 设计：新年倒计时网页版</p>
+            <p>距离2026年1月1日还剩：<span id="fullCountdown">计算中...</span></p>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-new-year-983.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 获取DOM元素
+        const currentTimeEl = document.getElementById('currentTime');
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const progressFillEl = document.getElementById('progressFill');
+        const progressTextEl = document.getElementById('progressText');
+        const newYearMessageEl = document.getElementById('newYearMessage');
+        const messageTitleEl = document.getElementById('messageTitle');
+        const celebrationMessageEl = document.getElementById('celebrationMessage');
+        const fullCountdownEl = document.getElementById('fullCountdown');
+        const shareBtn = document.getElementById('shareBtn');
+        const fireworksBtn = document.getElementById('fireworksBtn');
+        const musicBtn = document.getElementById('musicBtn');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        
+        // 烟花效果状态
+        let fireworksActive = false;
+        let fireworksInterval;
+        
+        // 背景音乐状态
+        let musicPlaying = false;
+        
+        // 2026年新年时间 (UTC时间)
+        const newYear2026 = new Date('2026-01-01T00:00:00').getTime();
+        
+        // 2025年开始时间
+        const year2025Start = new Date('2025-01-01T00:00:00').getTime();
+        
+        // 新年寄语数组
+        const newYearMessages = [
+            "时间如流水般静静流淌，每一刻都是新的开始。让我们珍惜当下，期待美好的2026年！",
+            "2025年的每一天都是通往2026年的阶梯，让我们一步步踏实前行，迎接新的挑战与机遇！",
+            "跨年不仅是时间的更迭，更是心灵的洗礼。愿2026年带给你更多的欢笑与成就！",
+            "每一秒的倒计时都是对未来的期许，让我们共同期待2026年的第一缕阳光！",
+            "在新年钟声敲响之际，愿你的2026年充满健康、幸福和无限可能！"
+        ];
+        
+        // 更新当前时间
+        function updateCurrentTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                weekday: 'long'
+            };
+            currentTimeEl.textContent = now.toLocaleDateString('zh-CN', options);
+        }
+        
+        // 更新倒计时
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const timeLeft = newYear2026 - now;
+            
+            // 如果已经过了2026年
+            if (timeLeft < 0) {
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minutesEl.textContent = '00';
+                secondsEl.textContent = '00';
+                fullCountdownEl.textContent = "2026年已到来！新年快乐！";
+                celebrationMessageEl.style.display = 'block';
+                messageTitleEl.textContent = "🎉 2026年已到来！ 🎉";
+                newYearMessageEl.textContent = "恭喜！我们已经进入了2026年。愿这一年带给你无限的欢乐、成功和幸福！";
+                return;
+            }
+            
+            // 计算天、小时、分钟、秒
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            // 更新显示
+            daysEl.textContent = days.toString().padStart(2, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+            
+            // 更新完整倒计时文本
+            fullCountdownEl.textContent = `${days}天 ${hours}小时 ${minutes}分钟 ${seconds}秒`;
+            
+            // 添加动画效果
+            secondsEl.style.animation = 'none';
+            setTimeout(() => {
+                secondsEl.style.animation = 'countdownPop 0.5s';
+            }, 10);
+            
+            // 更新2025年进度
+            updateYearProgress(now);
+            
+            // 如果只剩不到10秒，显示特别消息
+            if (days === 0 && hours === 0 && minutes === 0 && seconds <= 10) {
+                celebrationMessageEl.textContent = `🎉 最后${seconds}秒！ 🎊`;
+                celebrationMessageEl.style.color = '#ff0000';
+                celebrationMessageEl.style.animation = 'pulse 0.5s infinite';
+                
+                // 如果烟花效果未激活，自动激活
+                if (!fireworksActive) {
+                    toggleFireworks();
+                }
+            } else {
+                celebrationMessageEl.textContent = '🎉 新年快乐！ 🎊';
+                celebrationMessageEl.style.color = '#ffdd40';
+                celebrationMessageEl.style.animation = 'pulse 1.5s infinite';
+            }
+        }
+        
+        // 更新2025年进度
+        function updateYearProgress(now) {
+            // 2025年总天数 (2025年不是闰年)
+            const totalDays2025 = 365;
+            
+            // 计算2025年已经过去的天数
+            const yearStart = new Date('2025-01-01T00:00:00').getTime();
+            const daysPassed = Math.floor((now - yearStart) / (1000 * 60 * 60 * 24));
+            
+            // 计算进度百分比
+            let progress = (daysPassed / totalDays2025) * 100;
+            progress = Math.min(Math.max(progress, 0), 100);
+            
+            // 更新进度条
+            progressFillEl.style.width = `${progress}%`;
+            progressTextEl.textContent = `${progress.toFixed(1)}%`;
+        }
+        
+        // 随机选择新年寄语
+        function selectRandomMessage() {
+            const randomIndex = Math.floor(Math.random() * newYearMessages.length);
+            newYearMessageEl.textContent = newYearMessages[randomIndex];
+        }
+        
+        // 创建烟花效果
+        function createFirework(x, y) {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            firework.style.backgroundColor = getRandomColor();
+            
+            document.body.appendChild(firework);
+            
+            // 烟花爆炸效果
+            let size = 1;
+            const expansion = setInterval(() => {
+                size += 3;
+                firework.style.width = `${size}px`;
+                firework.style.height = `${size}px`;
+                firework.style.opacity = 1 - (size / 100);
+                
+                if (size > 100) {
+                    clearInterval(expansion);
+                    firework.remove();
+                }
+            }, 20);
+        }
+        
+        // 创建背景星星
+        function createStars() {
+            const starsCount = 100;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // 随机大小
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机位置
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                
+                // 随机动画延迟
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                document.body.appendChild(star);
+            }
+        }
+        
+        // 获取随机颜色
+        function getRandomColor() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff8800', '#ff0088'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // 切换烟花效果
+        function toggleFireworks() {
+            fireworksActive = !fireworksActive;
+            
+            if (fireworksActive) {
+                fireworksBtn.innerHTML = '<i class="fas fa-fire-extinguisher"></i> 关闭烟花';
+                fireworksBtn.style.background = 'linear-gradient(to right, #ff0000, #ff8800)';
+                
+                // 开始烟花效果
+                fireworksInterval = setInterval(() => {
+                    // 随机位置生成烟花
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createFirework(x, y);
+                    
+                    // 偶尔生成多个烟花
+                    if (Math.random() < 0.3) {
+                        for (let i = 0; i < 3; i++) {
+                            setTimeout(() => {
+                                const x2 = Math.random() * window.innerWidth;
+                                const y2 = Math.random() * window.innerHeight;
+                                createFirework(x2, y2);
+                            }, i * 100);
+                        }
+                    }
+                }, 300);
+            } else {
+                fireworksBtn.innerHTML = '<i class="fas fa-fire"></i> 烟花效果';
+                fireworksBtn.style.background = 'linear-gradient(to right, #4facfe, #00f2fe)';
+                
+                // 停止烟花效果
+                clearInterval(fireworksInterval);
+            }
+        }
+        
+        // 切换背景音乐
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            
+            if (musicPlaying) {
+                backgroundMusic.play().catch(e => {
+                    console.log("音频播放失败:", e);
+                    musicPlaying = false;
+                    musicBtn.innerHTML = '<i class="fas fa-music"></i> 背景音乐 (需要交互)';
+                });
+                musicBtn.innerHTML = '<i class="fas fa-volume-up"></i> 暂停音乐';
+            } else {
+                backgroundMusic.pause();
+                musicBtn.innerHTML = '<i class="fas fa-music"></i> 背景音乐';
+            }
+        }
+        
+        // 分享功能
+        function shareCountdown() {
+            const countdownText = `距离2026年还有：${fullCountdownEl.textContent}。一起迎接新的一年吧！`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '2026年跨年倒计时',
+                    text: countdownText,
+                    url: window.location.href
+                });
+            } else {
+                // 复制到剪贴板
+                navigator.clipboard.writeText(`${countdownText}\n${window.location.href}`).then(() => {
+                    alert('倒计时信息已复制到剪贴板！');
+                });
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            // 初始化时间
+            updateCurrentTime();
+            updateCountdown();
+            
+            // 创建背景星星
+            createStars();
+            
+            // 随机选择一条新年寄语
+            selectRandomMessage();
+            
+            // 设置定时器
+            setInterval(updateCurrentTime, 1000);
+            setInterval(updateCountdown, 1000);
+            
+            // 每30秒更换一次寄语
+            setInterval(selectRandomMessage, 30000);
+            
+            // 绑定按钮事件
+            shareBtn.addEventListener('click', shareCountdown);
+            fireworksBtn.addEventListener('click', toggleFireworks);
+            musicBtn.addEventListener('click', toggleMusic);
+            
+            // 点击页面任意位置也可以触发烟花效果
+            document.addEventListener('click', (e) => {
+                if (fireworksActive) {
+                    createFirework(e.clientX, e.clientY);
+                }
+            });
+        });
+        
+        // 窗口大小变化时调整
+        window.addEventListener('resize', () => {
+            // 可以添加响应式调整代码
+        });
+    </script>
+</body>
+</html>
